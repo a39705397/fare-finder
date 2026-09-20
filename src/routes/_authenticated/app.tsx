@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { BellRing, LogOut, Plane, Route as RouteIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -21,10 +22,11 @@ export const Route = createFileRoute("/_authenticated/app")({
 function AppPage() {
   const { user } = Route.useRouteContext();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   async function handleSignOut() {
-    await Route.router.options.context.queryClient.cancelQueries();
-    Route.router.options.context.queryClient.clear();
+    await queryClient.cancelQueries();
+    queryClient.clear();
     await supabase.auth.signOut();
     await navigate({ to: "/sign-in", replace: true });
   }

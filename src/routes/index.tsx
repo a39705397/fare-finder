@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BellRing, ChevronRight, Eye, Plane, Power } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -84,7 +85,7 @@ function Index() {
   );
 }
 
-function FeatureCard({ icon, number, title, subtitle, children }: { icon: React.ReactNode; number: string; title: string; subtitle: string; children: React.ReactNode }) {
+function FeatureCard({ icon, number, title, subtitle, children }: { icon: ReactNode; number: string; title: string; subtitle: string; children: ReactNode }) {
   return (
     <article className="group min-h-72 bg-card p-7 transition-colors hover:bg-accent/45 sm:p-8">
       <div className="flex items-center justify-between text-primary"><span className="flex size-10 items-center justify-center rounded-md bg-primary/10">{icon}</span><span className="text-xs font-semibold">{number}</span></div>
